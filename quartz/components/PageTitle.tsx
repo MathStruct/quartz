@@ -2,7 +2,7 @@ import { joinSegments, pathToRoot } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
 import { i18n } from "../i18n"
-import { Wordmark } from "./Wordmark"
+import { ClefWordmark, Wordmark } from "./Wordmark"
 
 interface Options {
   /** an image next to the title, as a path from the site root (e.g. "static/icon.png") */
@@ -12,6 +12,13 @@ interface Options {
    * "MathStruct"), otherwise small above the site's title, linking to mathstruct.org.
    */
   wordmark?: boolean
+  /**
+   * Which wordmark above the site's title: "integral" (math∫truct, default) or "clef"
+   * (math𝄞truct, the Instruments pages). Not used on the organisation site itself.
+   */
+  wordmarkStyle?: "integral" | "clef"
+  /** where the small wordmark above the site's title links to (default https://mathstruct.org/) */
+  wordmarkHref?: string
 }
 
 export default ((opts?: Options) => {
@@ -33,8 +40,16 @@ export default ((opts?: Options) => {
     return (
       <div class={classNames(displayClass, "page-title-block")}>
         {opts?.wordmark && (
-          <a class="page-title-org" href="https://mathstruct.org/" aria-label="MathStruct">
-            <Wordmark height={17} />
+          <a
+            class="page-title-org"
+            href={opts.wordmarkHref ?? "https://mathstruct.org/"}
+            aria-label="MathStruct"
+          >
+            {opts.wordmarkStyle === "clef" ? (
+              <ClefWordmark height={17} />
+            ) : (
+              <Wordmark height={17} />
+            )}
           </a>
         )}
         <h2 class="page-title">
