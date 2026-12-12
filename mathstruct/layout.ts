@@ -35,6 +35,10 @@ export interface LayoutOptions {
   icon?: string
   /** the math∫truct wordmark at the top of the sidebar (default true; see PageTitle) */
   wordmark?: boolean
+  /** "clef" for math𝄞truct instead of math∫truct above the site's title (see PageTitle) */
+  wordmarkStyle?: "integral" | "clef"
+  /** where that wordmark links to (default https://mathstruct.org/) */
+  wordmarkHref?: string
   /** options for the file explorer, e.g. a sortFn */
   explorer?: Parameters<typeof Component.Explorer>[0]
   /** components at the top of the right column of content pages (e.g. latest blog posts) */
@@ -68,7 +72,12 @@ export function siteLayout(o: LayoutOptions): {
       ]
     : []
 
-  const title = Component.PageTitle({ icon: o.icon, wordmark: o.wordmark ?? true })
+  const title = Component.PageTitle({
+    icon: o.icon,
+    wordmark: o.wordmark ?? true,
+    wordmarkStyle: o.wordmarkStyle,
+    wordmarkHref: o.wordmarkHref,
+  })
   const search = Component.Search({ otherSites: o.searchSites ?? mathstructSites })
   const explorer = Component.Explorer(o.explorer)
 
